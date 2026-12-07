@@ -1,0 +1,49 @@
+{
+  "browser": "158.0.8127.108",
+  "results": [
+    {
+      "scenario": "Desktop 1440 × 900, native CPU",
+      "viewportCssPx": [1440, 900],
+      "title": {
+        "domReadyMs": 198,
+        "firstPaintMs": 228,
+        "largestPaintMs": 336,
+        "documentAndResourceTransferBytes": 432078
+      },
+      "playClickToSceneryMs": 355.8,
+      "gameplay": {
+        "samples": 451,
+        "meanMs": 16.67,
+        "medianMs": 16.7,
+        "p95Ms": 16.7,
+        "maxMs": 16.8,
+        "animationCallbacksP95Ms": 0.7,
+        "longTasksOver50ms": 0,
+        "jsHeapUsedMiB": 3.9,
+        "canvasBackingRgbaMiB": 3.11
+      }
+    },
+    {
+      "scenario": "iPhone 13 profile in Chrome, 4× CPU throttling",
+      "viewportCssPx": [390, 664],
+      "title": {
+        "domReadyMs": 176.7,
+        "firstPaintMs": 184,
+        "largestPaintMs": 260,
+        "documentAndResourceTransferBytes": 313990
+      },
+      "playClickToSceneryMs": 68.5,
+      "gameplay": {
+        "samples": 451,
+        "meanMs": 16.67,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "maxMs": 16.8,
+        "animationCallbacksP95Ms": 1.1,
+        "longTasksOver50ms": 0,
+        "jsHeapUsedMiB": 3.88,
+        "canvasBackingRgbaMiB": 2.24
+      }
+    }
+  ]
+}

@@ -1,159 +1,89 @@
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Mari Kotvik's Adventures</title>
-        <link rel="shortcut icon" href="Images/favicon.png" type="image/x-icon">
-        <link rel="stylesheet" href="css/animations.css">
-        <link rel="stylesheet" href="css/main.css">
-        <link href="https://fonts.googleapis.com/css2?family=Galada&family=Grenze+Gotisch:wght@200&family=Montserrat+Subrayada&family=Open+Sans&family=Work+Sans&display=swap" rel="stylesheet">
-    </head>
-    <body>
-        <!-- Preloader -->
-        <!-- <div id="preloader"><img src="Images/preloader.gif" width="15%"></div> -->
-
-        <!-- Settings Pop Up -->
-        <div id="settings_section">
-            <div id="settings_closing">&times;</div>
-            <div class="change_name_settings_row settings_row">
-                <img src="Images/edit_icon.png" width="5%"> 
-                <input type="text" value="Your Name" placeholder="Your Name">
-            </div>
-            <div class="settings_row">
-                <div class="audio_settings_box">
-                    <img src="Images/music_icon.png" width="auto" height="100%">
-                    <div class="audio_settings_switch on music">
-                        <div class="on_off_btn"></div>
-                    </div>
-                </div>
-                <div class="settings_buttons" id="login">Login</div>
-            </div>
-            <div class="settings_row">
-                <div class="audio_settings_box">
-                    <img src="Images/sfx_icon.png" width="auto" height="90%">
-                    <div class="audio_settings_switch on sfx">
-                        <div class="on_off_btn"></div>
-                    </div>
-                </div>
-                <div class="settings_buttons" id="languages">Language</div>
-            </div>
-            <div class="settings_row">
-                <div class="settings_buttons" style="margin-left: -1%;" id="controls">Controls</div>
-                <div class="settings_buttons" style="margin-right: -5%;" id="fullscreen"><img src="Images/full-screen.png" width="10%"> Fullscreen</div>
-            </div>
-            <div id="too_long_name" class="pop_up">Too Long Name</br>Max 10 chars</div>
-            <div id="too_short_name" class="pop_up">Too Short Name</br>Min 2 chars</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#100c22" />
+    <meta
+      name="description"
+      content="Join Mari, a curious astronaut cat, on a cozy platforming adventure across four starry worlds."
+    />
+    <meta property="og:title" content="Mari Kotvik’s Adventures" />
+    <meta
+      property="og:description"
+      content="Hop across starry worlds, chase lost starlight, and dress up a very curious space cat."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./art/social-preview.jpg" />
+    <link rel="icon" type="image/png" href="./art/favicon.png" />
+    <link
+      rel="preload"
+      as="image"
+      href="./art/hero.webp"
+      media="(min-width: 681px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./art/hero-pocket.webp"
+      media="(max-width: 680px)"
+    />
+    <title>Mari Kotvik’s Adventures</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="shell header-inner">
+        <button
+          type="button"
+          class="brand"
+          data-action="deck"
+          aria-label="Mari Kotvik’s Adventures home"
+        >
+          <img src="./art/mascot.webp" width="39" height="39" alt="" />
+          <span>Mari Kotvik’s<small>Adventures</small></span>
+        </button>
+        <nav class="nav" aria-label="Main menu">
+          <button data-action="deck">Flight Deck</button>
+          <button data-action="map">Star Map</button>
+          <button data-action="shop">Shop</button>
+          <button data-action="wardrobe">Wardrobe</button>
+        </nav>
+        <div class="header-tools">
+          <span class="balance" title="Wallet"
+            ><i class="coin" aria-hidden="true">✦</i>
+            <strong id="wallet">0</strong
+            ><span class="sr-only"> coins</span></span
+          >
+          <button
+            type="button"
+            data-action="settings"
+            class="icon-button"
+            aria-label="Settings"
+          >
+            ⚙
+          </button>
+          <button
+            type="button"
+            data-action="profile"
+            class="icon-button profile-button"
+            aria-label="Pilot profile"
+          >
+            <span aria-hidden="true">✧</span>
+          </button>
         </div>
-
-        <!-- Loading Page -->
-        <main id="loading_page">
-            <h1 id="main_heading">Mari Kotvik's Adventures</h1>
-            <h4 id="press_to_enter">Press <kbd>ENTER</kbd> to start</h4>
-            <div class="menu_btns" id="shop">Shop</div>
-            <div class="menu_btns" id="inventory">Inventory</div>
-            <div class="menu_btns settings">Settings</div>
-            <img src="Images/earth.png" id="earth">
-            <img src="Images/sun.gif" id="sun">
-            <img src="Images/moon.png" id="moon">
-            <img src="Images/cat_chilling_near_sun.png" id="chilling_cat_near_sun">
-            <img src="Images/astronaut_cat.png" id="astronaut_cat">
-            <img src="Images/astronaut_cat_2.png" id="astronaut_cat_2">
-            <img src="Images/astronaut_cat_3.png" id="astronaut_cat_3">
-            <img src="Images/astronaut_cat_4.png" id="astronaut_cat_4">
-            <img src="Images/giphy.gif" id="guitar_playing_cat">
-            <img src="Images/Mewtwo.png" id="mewtwo">
-            <img src="Images/animated-gif-transparent-cat-free-download-cat-png-gif-258_232.gif" id="dancing_cat">
-            <audio id="audio" src="Sounds/background_song.mp3" loop></audio>
-            <div class="profile">
-                <div class="avatar">
-                    <img src="Images/Shop Items/avatar.png">
-                </div>
-                <div class="stats">
-                    <div class="name">Your Name </div>
-                    <label for="exp">Level 1</label>
-                    <progress id="exp" class="experience" value="32" max="100">32%</progress>
-                    <label for="exp">32/100 XP</label>
-                </div>
-            </div>
-        </main>
-
-        <!-- Shop Section -->
-        <section id="shop_section">
-            <div class="return_container">
-                <img src="Images/previous.png" title="Go Back To Menu" width="auto" height="100%">
-            </div>
-            <div class="coins_container" title="Currency">
-                <p id="money">540</p>
-                <img src="Images/cat_coin.png" width="auto" height="80%">
-            </div>
-            <div id="not_enough_money" class="pop_up">Not Enough Money</div>
-            <div class="are_you_sure_container"></div>
-            <div class="are_you_sure_box">
-                <h1>Are You Sure?</h1>
-                <div class="aswers_box">
-                    <div class="answer_btns" id="yes">Yes</div>
-                    <div class="answer_btns" id="no">No</div>
-                </div>
-            </div>
-            <div id="shop_items_container">
-                <div id="shop_items_wrapper"></div>
-            </div>
-            <div class="shop_pages_container">
-
-            </div>
-            <div class="avatar_preview">
-                <img src="Images/Shop Items/avatar.png">
-            </div>
-        </section>
-
-        <!-- Inventory Section  -->
-        <section id="inventory_section">
-            <div class="return_container">
-                <img src="Images/previous.png" title="Go Back To Menu" width="auto" height="100%">
-            </div>
-            <div class="coins_container" title="Currency" style="background: white;color: #222;">
-                <p>777</p>
-                <img src="Images/cat_coin.png" width="auto" height="80%">
-            </div>
-            <div id="inventory_items_container">
-                <div id="inventory_items_wrapper"></div>
-            </div>
-            <div class="shop_pages_container"></div>
-            <div class="avatar_preview">
-                <img src="Images/Shop Items/item5.png">
-            </div>
-        </section>
-
-
-        <!-- Levels -->
-        <section id="levels_section">
-            <div class="return_container">
-                <img src="Images/previous.png" title="Go Back To Menu" width="auto" height="100%">
-            </div>
-            <div class="settings settings_btn">
-                <img src="Images/Levels/settings_icon.png" title="Settings" width="auto" height="100%">
-            </div>
-            <img src="Images/animated-gif-transparent-cat-free-download-cat-png-gif-258_232.gif" id="dancing_cat_in_levels_section">
-            <div class="profile">
-                <div class="avatar">
-                    <img src="Images/Shop Items/avatar.png">
-                </div>
-                <div class="stats">
-                    <div class="name">Your Name </div>
-                    <label for="exp">Level 1</label>
-                    <progress id="exp" class="experience" value="32" max="100">32%</progress>
-                    <label for="exp">32/100 XP</label>
-                </div>
-            </div>
-            
-        </section>
-
-
-        <!-- Tutorial Level -->
-
-        <!-- First Level -->
-
-        <script src="javascript/jquery.js"></script>
-        <script src="javascript/main.js"></script>
-    </body>
+      </div>
+    </header>
+    <main class="shell" id="screen"></main>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <noscript
+      ><p class="shell">
+        Enable JavaScript to play Mari Kotvik’s Adventures.
+      </p></noscript
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
