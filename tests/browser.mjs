@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { URL } from 'node:url';
 import { mkdir, readFile } from 'node:fs/promises';
 import { chromium, devices } from 'playwright';
+import { LEVELS } from '../src/levels.ts';
 
 const base = process.env.MARI_TEST_URL ?? 'http://127.0.0.1:4174/';
 const capture = process.argv.includes('--capture');
@@ -10,12 +11,6 @@ const key = 'mari-kotvik.profile';
 const routes = JSON.parse(
   await readFile(new URL('./flights.json', import.meta.url), 'utf8'),
 );
-const levels = [
-  'Space Station',
-  'Moonlight Meadows',
-  'Crystal Caverns',
-  'Cosmic Forest',
-];
 const errors = [];
 const browser = await chromium.launch(
   process.env.MARI_CHROME === 'bundled' ? {} : { channel: 'chrome' },
@@ -120,7 +115,10 @@ try {
   });
   await page.goto(base, { waitUntil: 'networkidle' });
   assert.equal(await page.evaluate(() => window.__audioNodes), 0);
-  assert.equal(await page.locator('.destination:disabled').count(), 3);
+  assert.equal(
+    await page.locator('.destination:disabled').count(),
+    LEVELS.length - 1,
+  );
   assert.equal(
     await page
       .locator('.destination-art img')
@@ -152,7 +150,7 @@ try {
   for (const [index, route] of routes.entries()) {
     assert.equal(
       await page.locator('.game-head h1').textContent(),
-      levels[index],
+      LEVELS[index].title,
     );
     let captured = false;
     await drive(page, route, async (elapsed) => {
@@ -160,18 +158,15 @@ try {
         captured = true;
         await shot(
           page,
-          [
-            'space-station',
-            'moonlight-meadows',
-            'crystal-caverns',
-            'cosmic-forest',
-          ][index],
+          LEVELS[index].title.toLowerCase().replaceAll(' ', '-'),
         );
       }
     });
     await pauseTitle(
       page,
-      index === 3 ? 'Starlight brought home!' : 'Flight complete!',
+      index === LEVELS.length - 1
+        ? 'Starlight brought home!'
+        : 'Flight complete!',
     );
     assert.equal(
       await page.locator('.result-stars [aria-label="3 of 3 stars"]').count(),
@@ -181,9 +176,9 @@ try {
     assert.equal(values.length, index + 1);
     assert.ok(values.every((entry) => entry.cleared && entry.stars === 3));
     console.log(
-      `Cleared ${levels[index]} with 3 stars and ${values[index].coins.length} coins.`,
+      `Cleared ${LEVELS[index].title} with 3 stars and ${values[index].coins.length} coins.`,
     );
-    if (index < 3) {
+    if (index < LEVELS.length - 1) {
       await show(page, 'next');
       await loaded(page);
     }

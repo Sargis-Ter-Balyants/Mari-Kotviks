@@ -1,5 +1,15 @@
 # Mari Kotvik’s Adventures — delivery report
 
+## Star Map expansion
+
+The current build adds Frozen Planet, Asteroid Fields, and Solar Ruins, bringing the total to seven worlds and 21 collectible trail stars. Cosmic Forest now leads to Frozen Planet, and Solar Ruins hosts the finale. Version 1 profiles keep their progress and first-campaign achievements. The release report below records the original four-world delivery and its original performance measurements.
+
+Chrome replay completed all seven worlds with three stars each. The expansion routes collected 18 coins in Frozen Planet, 16 in Asteroid Fields, and 26 in Solar Ruins. All 12 simulation and state tests passed, including the original save migration and the new movement rules.
+
+[Current world list](../README.md#worlds-and-progression) · [Frozen Planet](media/frozen-planet.jpg) · [Asteroid Fields](media/asteroid-fields.jpg) · [Solar Ruins](media/solar-ruins.jpg)
+
+## Original four-world delivery
+
 ### Short description
 
 A cozy browser platformer about a curious astronaut cat collecting lost starlight and earning new outfits across four illustrated worlds.

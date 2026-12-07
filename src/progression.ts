@@ -158,7 +158,17 @@ export const ACHIEVEMENTS = [
   {
     id: 'atlas',
     name: 'Star Cartographer',
-    description: 'Bring home all twelve trail stars.',
+    description: 'Collect every trail star in the first four worlds.',
+  },
+  {
+    id: 'sunrise',
+    name: 'Sunrise Pilot',
+    description: 'Complete Solar Ruins.',
+  },
+  {
+    id: 'outer-atlas',
+    name: 'Outer Star Cartographer',
+    description: 'Collect every trail star on the expanded Star Map.',
   },
 ];
 export const freshProfile = (): Profile => ({
@@ -197,6 +207,8 @@ export function checkAchievements(state: Profile) {
     Object.values(state.levels).some((level) => level.stars === 3),
     state.owned.length > SLOTS.length,
     state.levels.forest?.cleared,
+    LEVELS.slice(0, 4).every((level) => state.levels[level.id]?.stars === 3),
+    state.levels.solar?.cleared,
     LEVELS.every((level) => state.levels[level.id]?.stars === 3),
   ];
   ACHIEVEMENTS.forEach(({ id }, index) => {

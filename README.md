@@ -1,6 +1,6 @@
 # Mari Kotvik’s Adventures
 
-Mari is a curious astronaut cat on a four-world platforming adventure. Hop across starry worlds, recover lost starlight, and bring home enough flight coins for a new outfit.
+Mari is a curious astronaut cat on a seven-world platforming adventure. Hop across starry worlds, recover lost starlight, and bring home enough flight coins for a new outfit.
 
 ![Flight Deck, showing the title screen and astronaut cat Mari](docs/media/flight-deck.jpg)
 
@@ -27,16 +27,19 @@ Hold jump to gain more height. You can jump a fraction of a second after leaving
 
 ## Worlds and progression
 
-| World                 | What you do                                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------------- |
-| **Space Station**     | Learn movement, jumping, checkpoints, hazards, and portals in a real tutorial.                    |
-| **Moonlight Meadows** | Cross wider gaps, follow coin trails, and jump across nectar thorns.                              |
-| **Crystal Caverns**   | Ride moving slabs across chasms and time jumps around sentries.                                   |
-| **Cosmic Forest**     | Link elevated routes and moving platforms across the final canopy, then bring the starlight home. |
+| World                 | What you do                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| **Space Station**     | Learn movement, jumping, checkpoints, hazards, and portals in a real tutorial.                   |
+| **Moonlight Meadows** | Cross wider gaps, follow coin trails, and jump across nectar thorns.                             |
+| **Crystal Caverns**   | Ride moving slabs across chasms and time jumps around sentries.                                  |
+| **Cosmic Forest**     | Link elevated routes and moving platforms across the canopy and open the route to Frozen Planet. |
+| **Frozen Planet**     | Brake early on icy shelves and cross glacial crevasses under an aurora.                          |
+| **Asteroid Fields**   | Use longer low-gravity jumps and drifting rocks to cross open space.                             |
+| **Solar Ruins**       | Ascend the temple terraces, time moving platforms, and light the final beacon.                   |
 
-Each world has three trail stars. A clear awards a first-flight bonus, credits newly banked trail coins, and earns extra rewards for improving the best star rating. Trail coins from an unfinished flight stay with its checkpoint until a clear. Replaying can improve an earlier route, earn remaining coins and stars, or simply revisit a world. Every 100 XP advances your pilot level.
+Each world has three trail stars, for 21 across the Star Map. Existing pilots who cleared Cosmic Forest can continue directly to Frozen Planet. A clear awards a first-flight bonus, credits newly banked trail coins, and earns extra rewards for improving the best star rating. Trail coins from an unfinished flight stay with its checkpoint until a clear. Replaying can improve an earlier route, earn remaining coins and stars, or simply revisit a world. Every 100 XP advances your pilot level.
 
-The shop and wardrobe share one wallet, ownership list, and equipped kit. Each kit has a suit, a visor, and an accessory. The starter kit is free and all six additional items are purchasable with ordinary gameplay coins. Five achievements reward progression and exploration.
+The shop and wardrobe share one wallet, ownership list, and equipped kit. Each kit has a suit, a visor, and an accessory. The starter kit is free and all six additional items are purchasable with ordinary gameplay coins. Seven achievements reward progression and exploration.
 
 ## Save and settings
 
@@ -52,7 +55,7 @@ Settings includes separate music and effects controls, mute, graphics quality, r
 - **Progress and audio.** `progression.ts` owns rewards and purchases. `save.ts` validates boundaries and restores state. `audio.ts` synthesizes the score and effects via Web Audio.
 - **Build.** Vite bundles strict TypeScript, Canvas 2D, and CSS into a portable static build with zero runtime package dependencies.
 
-Phaser was evaluated for its mature, integrated scene, input, and physics systems. PixiJS was evaluated for GPU-based rendering. For these four small worlds, a fixed-step Canvas engine keeps the collision and checkpoint rules easy to exercise in Node and lets gameplay and previews reuse one character renderer. Plain DOM keeps menus, forms, dialogs, and keyboard navigation native. [Phaser](https://docs.phaser.io/phaser/getting-started/what-is-phaser) · [PixiJS](https://pixijs.com/8.x/guides/getting-started/intro)
+Phaser was evaluated for its mature, integrated scene, input, and physics systems. PixiJS was evaluated for GPU-based rendering. For these small worlds, a fixed-step Canvas engine keeps the collision and checkpoint rules easy to exercise in Node and lets gameplay and previews reuse one character renderer. Plain DOM keeps menus, forms, dialogs, and keyboard navigation native. [Phaser](https://docs.phaser.io/phaser/getting-started/what-is-phaser) · [PixiJS](https://pixijs.com/8.x/guides/getting-started/intro)
 
 ## Verify
 
@@ -76,7 +79,7 @@ node scripts/capture-gameplay.mjs
 
 Browser automation uses installed Chrome by default. To use Playwright Chromium, run `npx playwright install chromium` and set `MARI_CHROME=bundled`. For video capture with system Chrome, install Playwright FFmpeg using `npx playwright install ffmpeg` if needed. Override the preview URL with `MARI_TEST_URL`.
 
-The deterministic browser replay drives all four worlds through normal input handlers. The separate performance script samples real animation frames with the production build. See [asset provenance](docs/ASSETS.md), [performance data](docs/performance.json), and the [delivery report](docs/DELIVERY.md).
+The deterministic browser replay drives all seven worlds through normal input handlers. The separate performance script samples real animation frames with the production build. See [asset provenance](docs/ASSETS.md), [performance data](docs/performance.json), and the [delivery report](docs/DELIVERY.md).
 
 ## Static hosting and AllMighties
 

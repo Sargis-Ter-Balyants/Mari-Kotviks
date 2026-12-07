@@ -1,4 +1,4 @@
-import type { Rect } from './levels.ts';
+import type { Level, Rect } from './levels.ts';
 
 export const STEP = 1 / 60;
 export const WIDTH = 31;
@@ -57,6 +57,7 @@ export function stepBody(
   lifts: Surface[],
   worldWidth: number,
   dt: number,
+  movement?: Level['movement'],
 ) {
   const rider = lifts[body.lift];
   const wasGrounded = body.grounded;
@@ -70,16 +71,16 @@ export function stepBody(
   body.vx = approach(
     body.vx,
     controls.direction * SPEED,
-    (wasGrounded ? 2500 : 1760) * dt,
+    (wasGrounded ? (movement?.groundAcceleration ?? 2500) : 1760) * dt,
   );
   if (body.buffer > 0 && body.coyote > 0) {
-    body.vy = -JUMP;
+    body.vy = -(movement?.jumpSpeed ?? JUMP);
     body.buffer = 0;
     body.coyote = 0;
     body.grounded = false;
   }
   if (!controls.jump && body.vy < -280) body.vy = -280;
-  body.vy = Math.min(950, body.vy + GRAVITY * dt);
+  body.vy = Math.min(950, body.vy + (movement?.gravity ?? GRAVITY) * dt);
   const beforeX = body.x;
   body.x = clamp(body.x + body.vx * dt, 0, worldWidth - body.w);
   for (const solid of solids) {

@@ -96,6 +96,7 @@ export class Run {
       this.lifts,
       this.level.width,
       dt,
+      this.level.movement,
     );
     const { x, y, w, h } = this.player;
     const at = { x: x + w / 2, y: y + h };

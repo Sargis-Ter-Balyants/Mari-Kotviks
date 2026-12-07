@@ -1248,3 +1248,40 @@ html.backgrounded * {
     min-height: 44px;
   }
 }
+
+.planet-frozen {
+  background: radial-gradient(
+    circle at 22% 24%,
+    #e9fffb,
+    #88cce9 49%,
+    #314784 83%
+  );
+}
+.planet-frozen::after {
+  border-color: #b5fff399;
+  border-top-color: transparent;
+}
+.planet-asteroid {
+  border-radius: 44% 56% 67% 35%;
+  background:
+    radial-gradient(circle at 34% 40%, #716191 0 10%, transparent 13%),
+    radial-gradient(circle at 67% 62%, #504365 0 14%, transparent 17%),
+    radial-gradient(circle at 25% 27%, #f0c6fa, #8873b7 50%, #372746 86%);
+}
+.planet-asteroid::after {
+  display: none;
+}
+.planet-solar {
+  background:
+    repeating-linear-gradient(
+      159deg,
+      #fdd09732 3px 10px,
+      transparent 11px 16px,
+      #993a5e3b 22px 28px
+    ),
+    radial-gradient(circle at 32% 28%, #ffedac, #e79962 53%, #7e355e 86%);
+}
+.planet-solar::after {
+  border-color: #ffd79ca0;
+  border-top-color: transparent;
+}

@@ -115,7 +115,7 @@ test('each authored mission reaches its portal with all three stars and all hear
     assert.deepEqual(run.update(still, STEP), []);
     total += run.stars.size;
   }
-  assert.equal(total, 12);
+  assert.equal(total, LEVELS.length * 3);
 });
 
 test('checkpoint heals, snapshot resumes, and losing all hearts ends the run', () => {
@@ -315,4 +315,47 @@ test('the fixed step loop starts once, cleans up, and resets time after suspensi
     globalThis.requestAnimationFrame = native.raf;
     globalThis.cancelAnimationFrame = native.caf;
   }
+});
+
+test('first-campaign saves retain rewards and unlock the first expansion world', () => {
+  const pilot = freshProfile();
+  for (const [index] of LEVELS.slice(0, 4).entries())
+    complete(pilot, index, [], [0, 1, 2]);
+  const restored = decode(JSON.stringify(pilot));
+  assert.equal(restored.coins, pilot.coins);
+  assert.deepEqual(restored.levels, pilot.levels);
+  assert.ok(restored.achievements.includes('atlas'));
+  assert.ok(!restored.achievements.includes('outer-atlas'));
+  assert.equal(nextLevel(restored), 4);
+  assert.equal(unlocked(restored, 4), true);
+  assert.equal(unlocked(restored, 5), false);
+});
+
+test('ice preserves momentum and asteroid jumps remain airborne longer', () => {
+  const levelFor = (id) => LEVELS.find((level) => level.id === id);
+  const normal = bodyAt(75, 400);
+  normal.grounded = true;
+  normal.vx = 230;
+  const icy = { ...normal };
+  advance(normal, still, [slab]);
+  stepBody(icy, still, [slab], [], 1000, STEP, levelFor('frozen').movement);
+  assert.ok(icy.vx > normal.vx);
+  const earth = bodyAt(75, 400);
+  earth.grounded = true;
+  const orbit = { ...earth };
+  for (let i = 0; i < 51; i++) {
+    const control = { ...still, jump: true, pressed: i === 0 };
+    advance(earth, control, [slab]);
+    stepBody(
+      orbit,
+      control,
+      [slab],
+      [],
+      1000,
+      STEP,
+      levelFor('asteroid').movement,
+    );
+  }
+  assert.ok(earth.grounded);
+  assert.ok(!orbit.grounded);
 });
