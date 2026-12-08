@@ -1073,7 +1073,7 @@ html.backgrounded * {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 680px) {
+@media (max-width: 760px) {
   .header-inner {
     flex-wrap: wrap;
     padding-bottom: 6px;
@@ -1094,6 +1094,8 @@ html.backgrounded * {
     padding-inline: 4px;
     min-height: 44px;
   }
+}
+@media (max-width: 680px) {
   .hero {
     margin-top: 15px;
     min-height: 0;
@@ -1284,4 +1286,98 @@ html.backgrounded * {
 .planet-solar::after {
   border-color: #ffd79ca0;
   border-top-color: transparent;
+}
+
+.allmighties-back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  padding-inline: 6px;
+  border-radius: 10px;
+  color: #e4c9f7;
+  text-decoration: none;
+}
+.allmighties-back:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.allmighties-back:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.allmighties-back::before,
+.allmighties-back::after {
+  content: '';
+  display: block;
+  background: currentColor;
+  mask-repeat: no-repeat;
+}
+.allmighties-back::before {
+  width: 16px;
+  height: 16px;
+  clip-path: polygon(
+    13% 50%,
+    48% 15%,
+    57% 24%,
+    37% 44%,
+    87% 44%,
+    87% 56%,
+    37% 56%,
+    57% 76%,
+    48% 85%
+  );
+}
+.allmighties-back::after {
+  width: 96px;
+  height: 22px;
+  mask-image: url('/brand/allmighties.svg');
+  mask-size: 96px 22px;
+  mask-position: left center;
+}
+@media (max-width: 1000px) {
+  .allmighties-back {
+    min-height: 44px;
+    padding-inline: 3px;
+    gap: 2px;
+  }
+  .allmighties-back::after {
+    width: 24px;
+    mask-size: 105px 24px;
+  }
+}
+@media (forced-colors: active) {
+  .allmighties-back::before,
+  .allmighties-back::after {
+    forced-color-adjust: none;
+    background: LinkText;
+  }
+}
+
+@media (max-width: 375px) {
+  .header-inner .brand {
+    gap: 6px;
+    font-size: 0.86rem;
+  }
+  .header-inner .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .header-tools {
+    gap: 2px;
+  }
+  .header-tools .balance {
+    padding-inline: 6px;
+  }
+  .nav button {
+    min-width: 0;
+    padding-inline: 2px;
+    font-size: 0.78rem;
+  }
+}
+@media (max-width: 355px) {
+  .header-inner .brand span {
+    display: none;
+  }
 }

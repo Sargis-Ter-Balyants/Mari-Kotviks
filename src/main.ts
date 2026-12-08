@@ -45,6 +45,7 @@ let mountVersion = 0;
 let hudState = '';
 let pendingImport = '';
 let noticeTimer = 0;
+let unsavedProgress = false;
 
 function prefs() {
   return store.state.preferences;
@@ -65,6 +66,7 @@ function announce(message: string) {
 }
 function persist() {
   store.flush();
+  unsavedProgress = Boolean(store.message);
   if (store.message) announce(store.message);
 }
 function updateHeader() {
@@ -211,7 +213,8 @@ function pause() {
     button('Resume', 'resume', 'primary') +
       button('Restart', 'restart') +
       button('Settings', 'settings') +
-      button('Star Map', 'map'),
+      button('Star Map', 'map') +
+      '<a class="allmighties-back" href="https://www.allmighties.com/" aria-label="Back to AllMighties" title="Back to AllMighties"></a>',
   );
 }
 function resume() {
@@ -344,7 +347,11 @@ window.addEventListener('keydown', (e) => {
     else if (!dialog.open) pause();
     return;
   }
-  if (flight.paused || dialog.open || e.target instanceof HTMLButtonElement)
+  if (
+    flight.paused ||
+    dialog.open ||
+    (e.target instanceof Element && e.target.closest('button, a'))
+  )
     return;
   if (input.keyboard(e.code, true, prefs().keys, e.repeat)) {
     e.preventDefault();
@@ -367,6 +374,21 @@ document.addEventListener('visibilitychange', () => {
     input.clear();
     loop.stop();
   }
+});
+document.addEventListener('click', (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (
+    !(event.target instanceof Element) ||
+    !event.target.closest('a.allmighties-back')
+  )
+    return;
+  if (unsavedProgress) persist();
+  const warning = unsavedProgress
+    ? 'Your latest progress could not be saved. Return to AllMighties anyway?'
+    : flight?.run.status === 'playing'
+      ? 'Leave this flight and return to AllMighties? Any saved checkpoints will still be available.'
+      : undefined;
+  if (warning && !window.confirm(warning)) event.preventDefault();
 });
 window.addEventListener('pagehide', () => {
   pause();
